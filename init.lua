@@ -21,6 +21,8 @@
 vim.keymap.set('n', 'q', '<cmd>checktime<cr>')
 vim.keymap.set('n', 'K', '')
 
+vim.lsp.enable('ruff')
+
 vim.o.shada = ''
 vim.o.splitbelow = true
 vim.o.splitright = true

@@ -26,6 +26,17 @@ DEST="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 mkdir -p "$DEST"
 ln -fs "$PWD/init.lua" "$DEST/init.lua"
 
+DEST="$DEST/lsp"
+mkdir -p "$DEST"
+cat << EOF > "$DEST/ruff.lua"
+---@type vim.lsp.Config
+return {
+  cmd = { 'ruff', 'server' },
+  filetypes = { 'python' },
+  root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
+}
+EOF
+
 DEST="$HOME/.local/bin"
 mkdir -p "$DEST"
 ln -fs "$PWD/cleanup.sh" "$DEST/nvim_cleanup"
