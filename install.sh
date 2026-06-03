@@ -20,13 +20,20 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-set -e
+set -eu
 
 DEST="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 mkdir -p "$DEST"
 ln -fs "$PWD/init.lua" "$DEST/init.lua"
 
 DEST="$HOME/.local/bin"
+if [ -r /etc/os-release ]; then
+	# shellcheck disable=SC1091
+	. /etc/os-release
+	if [ "$ID" = freebsd ]; then
+		DEST="$HOME/bin"
+	fi
+fi
 mkdir -p "$DEST"
 ln -fs "$PWD/cleanup.sh" "$DEST/nvim_cleanup"
 
